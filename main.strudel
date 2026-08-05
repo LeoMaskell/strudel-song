@@ -1,0 +1,68 @@
+setcpm(120/4)
+
+// thank you so much for looking at this!
+
+//Bb major
+
+drums:sound("<bd - - [ - bd]>,< sd*2 hh>,< [oh sd - hh hh - sd [ht mt lt]] >")
+        .gain(sine)
+        .lpf(900)
+        .lpq(10)
+        .bank("9000")
+        .stack("- hh hh -")
+        ._punchcard()
+
+secondDrumms: sound("<[[hh hh hh hh] sd [hh oh] [hh hh] sd sd [ht lt] bd]>")
+  .bank("9000")
+  .lpf(500)
+  .lpq(10)
+  .gain(0.2)
+  ._punchcard()
+
+
+chords: "<BbM FM EbM Cm DM EbM EbM FM> "
+    .pick({
+    BbM: "Bb, D, F",
+    Cm: "C,Eb,G",
+    DM: "D,F,A",
+    FM: "F,A,C",
+    EbM: "Eb,G,Bb",
+    })
+    .note().room(.5)
+    .s("triangle")
+    .gain("1")
+    .delay("0.2")
+    ._pitchwheel()
+    ._punchcard()
+
+melody: note("<[ Bb4@2 D4 ] [ F4@3 ] [G4 Eb4 D4, G5 Eb5 F5] [C4@3, G5@3] [Bb4@3, D4@3] [ C4@3, Eb4@2 F3] [ G4@3, Bb4@3 ] [ A4 C4@2, C5@2, Eb4@2 ] [ [Bb4 Bb5] Bb5@2 ] [A4 G4 F4] [G5 F5 G5] [Bb5@2 [Bb5 B5] C6@2] [G4@3, C] [Bb4 C4 G4] [F4@3] [D4 Eb4 E4]>")
+  .s("supersaw")
+  .gain("2")
+  .velocity("1")
+  .lpf(600)
+  .color("purple")
+  .pianoroll()
+
+countermelody: note("<[ Bb3@2 D3 ] [ F3@2 ] [G3 Eb3 D3, G3 Eb4 F4] [C3@3, G4@3] [Bb3@3, D3@3] [ C3@3, Eb3@2 F2] [ G3@3, Bb3@3 ] [ A3 C3@2, C4@2, Eb3@2 ]>")
+  .s("marimba")
+  .gain("4")
+  .velocity("5")
+  .lpf(900)
+  ._pianoroll()
+
+variation: note("<D4 Bb5 A5 Bb5 D3 D4 C4 D4 [Eb4 F4]>")
+  .s("pulse")
+  .lpf("600")
+  .lpq("20")
+  .adsr("0.1:0.2:0.1:0.3")
+  .gain("0.3")
+  .delay("0.4")
+  ._punchcard()
+
+bass: note("<Bb1 Eb1 F1 Bb2 F2 Eb2 C4 G5 F5 F2>")
+  .s("supersaw")
+  .gain("5")
+  .bpf("200")
+  .bpq("10")
+  .adsr("0.2:0.3:0.2:0.4")
+  ._punchcard()
